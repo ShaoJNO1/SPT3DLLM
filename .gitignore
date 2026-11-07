@@ -1,0 +1,43 @@
+# Local datasets and generated outputs
+/data/
+/outputs/
+/output/
+/logs/
+/wandb/
+/runs/
+
+# Model weights
+/pretraining_ckpt/
+/ckpts/
+*.pth
+*.pt
+*.ckpt
+*.safetensors
+
+# Python caches and compiled files
+__pycache__/
+*.py[cod]
+*.so
+*.pyd
+*.o
+build/
+dist/
+*.egg-info/
+
+# Local environments and editor settings
+.venv*/
+venv/
+.idea/
+.vscode/
+
+# Credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Logs and local migration records
+*.log
+/COPY_MANIFEST.json
+/README.txt
