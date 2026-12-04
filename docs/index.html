@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#176b89">
+  <meta name="description" content="SPT3D-LLM: Learning Superpoint Tokens for 3D Large Multimodal Models. Compact scene representations for 3D question answering and dense captioning.">
+  <title>SPT3D-LLM | Learning Superpoint Tokens for 3D Large Multimodal Models</title>
+  <link rel="icon" type="image/svg+xml" href="assets/mark.svg">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="viewer.css">
+  <script src="results.js" defer></script>
+  <script src="app.js" defer></script>
+  <script src="assets/scenes/manifest.js" defer></script>
+  <script src="viewer.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <nav class="wrap navigation" aria-label="Main navigation">
+      <a class="wordmark" href="#top"><img src="assets/mark.svg" alt="" width="30" height="34">SPT3D-LLM</a>
+      <div class="nav-links"><a href="#video">Video</a><a href="#explore">3D demo</a><a href="#overview">Idea</a><a href="#method">Method</a><a href="#results">Results</a><a href="#examples">Examples</a></div>
+    </nav>
+  </header>
+  <main id="main">
+    <section class="wrap hero" id="top" aria-labelledby="paper-title">
+      <p class="eyebrow">3D SCENE UNDERSTANDING <span class="separator">/</span> RESEARCH PROJECT</p>
+      <h1 id="paper-title">SPT3D<span>-LLM</span></h1>
+      <p class="paper-title">Learning Superpoint Tokens <br>for 3D Large Multimodal Models</p>
+      <p class="hero-summary">SPT3D-LLM represents 3D scenes with superpoint tokens to answer questions and describe objects in context.</p>
+      <div class="author-block" aria-label="Authors and affiliations">
+        <p class="authors"><span>Jie Shao<sup>1</sup></span><span>Guofeng Mei<sup>2</sup></span><span>Hui Liu<sup>1</sup></span><span>Zengyang Li<sup>3</sup></span><span>Chaolei Wang<sup>2,4</sup></span><span>Zhigang Zeng<sup>1</sup></span></p>
+        <p class="affiliations"><span><sup>1</sup> Huazhong University of Science and Technology</span><span><sup>2</sup> Fondazione Bruno Kessler</span><span><sup>3</sup> Central China Normal University</span><span><sup>4</sup> University of Trento</span></p>
+      </div>
+      <div class="hero-actions">
+        <button class="button unavailable" type="button" disabled title="The paper link will be added after public release"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v5h5M9 12h6M9 16h6"/></svg>Paper <small>Coming soon</small></button>
+        <button class="button unavailable" type="button" disabled title="Research code will be released here"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 7-5 5 5 5m8-10 5 5-5 5m-3-13-2 16"/></svg>Code <small>Coming soon</small></button>
+        <a class="button" href="#video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 11 7-11 7z"/></svg>Video</a>
+        <a class="button" href="#explore">Explore in 3D</a>
+        <a class="button" href="#bibtex"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h12M6 10h12M6 15h12M6 20h8"/></svg>BibTeX</a>
+      </div>
+    </section>
+
+    <section class="wrap project-video" id="video" aria-labelledby="video-title">
+      <div class="section-heading"><div><p class="eyebrow">WATCH THE METHOD IN MOTION</p><h2 id="video-title">From a 3D scene to a response.</h2></div><p>An overview of the motivation, method, and results, with English narration.</p></div>
+      <figure class="video-frame">
+        <video id="overview-video" controls playsinline preload="metadata" poster="assets/video/poster.jpg" width="1920" height="1080" aria-label="SPT3D-LLM overview with English narration and embedded captions">
+          <source src="assets/video/spt3d-llm-overview.mp4" type="video/mp4">
+          <p>Your browser cannot play this video. <a href="assets/video/spt3d-llm-overview.mp4">Download the MP4</a>.</p>
+        </video>
+      </figure>
+      <div class="video-links"><a href="assets/video/spt3d-llm-overview.mp4" download>Download video · 1080p</a><a href="assets/video/transcript.txt" target="_blank" rel="noopener">English transcript</a></div>
+      <details class="video-details"><summary>Chapters and method overview</summary><p>00:00 Introduction · 00:12 Motivation · 00:28 Superpoint hierarchy · 00:44 Target representation · 00:56 Target occupancy · 01:09 Prompting and alignment · 01:24 ScanQA results · 01:48 ScanRefer results · 02:12 Quantitative results · 02:24 Authors.</p><p>The video begins with the challenge of compressing dense scenes while retaining object content, spatial context, and target correspondence. The hierarchy groups 93,661 input voxels into 466 final superpoints. The illustrated table spans 53 superpoints and contains 6,928 target voxels. Normalizing these target-voxel counts gives an occupancy distribution that weights the target visual prompt and guides attention alignment during training. The video then presents four ScanQA answers and four ScanRefer descriptions across multiple scenes, followed by quantitative results on four benchmarks.</p></details>
+    </section>
+
+    <section class="wrap explorer-section" id="explore" aria-labelledby="explore-title">
+      <div class="explorer-intro"><div><p class="eyebrow">EXPLORE THE HIERARCHY</p><h2 id="explore-title">Same scene. Multiscale context.</h2></div><p>Rotate the scene, then step through the hierarchy.<br> The viewpoint stays fixed when you change levels.</p></div>
+      <div class="scene-explorer" id="scene-explorer">
+        <div class="viewer-toolbar">
+          <label class="scene-select-label" for="scene-select">Scene <select id="scene-select"><option value="scene0358_00">scene0358_00 · medium</option><option value="scene0519_00">scene0519_00 · small</option><option value="scene0208_00">scene0208_00 · large</option></select></label>
+          <div class="viewer-tools"><button type="button" id="rotate-scene" aria-pressed="false" disabled>Auto-rotate</button><button type="button" id="reset-scene" disabled>Reset view</button><button type="button" id="top-scene" disabled>Top view</button></div>
+        </div>
+        <div class="scene-stage" id="scene-stage">
+          <img class="scene-poster" id="scene-poster" src="assets/scenes/scene0358_00.png" width="1440" height="816" fetchpriority="high" alt="Preview of the actual ScanNet scene used in the interactive hierarchy viewer.">
+          <canvas id="scene-canvas" tabindex="0" aria-label="Interactive 3D point cloud. Drag to orbit. Use arrow keys to rotate, plus or minus to zoom, and Home to reset." aria-describedby="viewer-help" hidden></canvas>
+          <div class="scene-badge"><span id="scene-layer-label">Original · RGB</span></div>
+          <div class="scene-readout"><strong id="region-total">93,661</strong><span id="region-unit">input points</span><small id="compression-readout">Before hierarchical grouping</small></div>
+          <div class="viewer-message" id="viewer-message" role="status" aria-live="polite">Loading the 3D viewer…</div>
+          <div class="viewer-navigation"><button type="button" id="zoom-in" aria-label="Zoom in" disabled>+</button><button type="button" id="zoom-out" aria-label="Zoom out" disabled>−</button></div>
+          <p class="canvas-hint" id="viewer-help">Drag to rotate · click, then scroll to zoom · arrow keys supported</p>
+        </div>
+        <div class="level-strip" role="group" aria-label="Select a hierarchy level">
+          <button type="button" data-level="0" aria-pressed="true" disabled><span class="level-name">Original <small>L0</small></span><strong data-level-count="0">93,661</strong><span class="level-unit">input points</span></button>
+          <button type="button" data-level="1" aria-pressed="false" disabled><span class="level-name">Level 1 <small>L1</small></span><strong data-level-count="1">7,327</strong><span class="level-unit">superpoints</span></button>
+          <button type="button" data-level="2" aria-pressed="false" disabled><span class="level-name">Level 2 <small>L2</small></span><strong data-level-count="2">1,284</strong><span class="level-unit">superpoints</span></button>
+          <button type="button" data-level="3" aria-pressed="false" disabled><span class="level-name">Level 3 <small>L3</small></span><strong data-level-count="3">466</strong><span class="level-unit">scene tokens</span></button>
+        </div>
+        <div class="viewer-settings">
+          <div class="color-control" role="group" aria-label="Point colors"><button type="button" id="partition-color" aria-pressed="true" disabled>Superpoint colors</button><button type="button" id="original-color" aria-pressed="false" disabled>Original RGB</button></div>
+          <label for="point-size">Point size <input id="point-size" type="range" min="1" max="5" value="2.2" step="0.2" disabled></label>
+          <label for="cut-height">Cutaway <input id="cut-height" type="range" min="10" max="100" value="100" step="1" disabled><output id="cut-label" for="cut-height">Off</output></label>
+        </div>
+        <div class="viewer-caption"><p id="level-explanation">Start with the input point cloud in its original colors. Select L1, L2, or L3 to inspect the saved superpoint partitions.</p><p class="small">All levels display the same input points. Colors show their region assignments. Cutaway only hides points in this view. It does not change the partition or counts.</p></div>
+      </div>
+      <details class="viewer-details"><summary>What this visualization shows</summary><p>These are precomputed hierarchies from the project’s panoptic partition exports. “Original” is the exported L0 model input. The full point set is retained without display subsampling. Region colors are arbitrary and may repeat. They indicate region membership rather than semantic classes. The displayed counts come from the exporter’s region-count records.</p><p>The three scenes illustrate hierarchies at different input sizes. <a href="assets/scenes/manifest.json" target="_blank" rel="noopener">Inspect counts and data provenance</a>.</p></details>
+      <noscript><p>The preview above is static. Enable JavaScript to rotate the scene and switch hierarchy levels.</p></noscript>
+    </section>
+
+    <section class="wrap overview-visual" aria-label="Research at a glance">
+      <dl class="headline-stats">
+        <div><dt>Voxel-to-token compression</dt><dd>206<span>×</span></dd><dd class="stat-note">Ratio of mean counts</dd></div>
+        <div><dt>Scene tokens on average</dt><dd>497</dd><dd class="stat-note">All final superpoints retained</dd></div>
+        <div><dt>ScanQA · CIDEr</dt><dd>94.14</dd><dd class="stat-note">Qwen3-8B · G→S</dd></div>
+        <div><dt>ScanRefer · CIDEr@0.5</dt><dd>79.18</dd><dd class="stat-note">Predicted target proposals</dd></div>
+      </dl>
+    </section>
+
+    <section class="section soft-band" id="overview" aria-labelledby="overview-title">
+      <div class="wrap overview-grid">
+        <div><p class="eyebrow">THE IDEA</p><h2 id="overview-title">Fewer tokens.<br>A scene still<br>worth understanding.</h2><p class="section-aside">3D question answering<br>and dense captioning</p></div>
+        <div class="prose">
+          <p class="lead">A scene representation should preserve both an object and the surroundings that give it meaning.</p>
+          <p>SPT3D-LLM groups occupied voxels into a hierarchy of superpoints using an instance-supervised partition encoder. A separate scene encoder combines regional features with neighborhood context, producing a compact sequence for the language model.</p>
+          <p>A target object can intersect several superpoints. The retained voxel-to-superpoint assignments describe how its voxels are distributed across these regions. This <strong>target occupancy distribution</strong> weights the visual prompt and supervises attention during dense-captioning training.</p>
+          <p>All final scene tokens remain available. For question answering, the model uses the scene tokens and the instruction, without an additional target prompt.</p>
+          <details class="abstract"><summary>View the paper overview</summary><figure class="paper-visual"><a href="assets/overview.png" target="_blank" rel="noopener"><img src="assets/overview.png" width="2080" height="737" loading="lazy" alt="Paper overview: superpoint compression, target occupancy, and a comparison of reported benchmark scores."></a><figcaption>The target occupancy distribution connects visual prompting and attention supervision.</figcaption></figure></details>
+          <details class="abstract"><summary>Read the full abstract</summary><p>Representing dense 3D scenes for large language models requires compact tokens preserving object content and spatial context. While superpoints reduce token counts, purely geometric grouping can mix object boundaries, and pooled target features do not explicitly guide the use of scene tokens during generation. We introduce SPT3D-LLM, a scene-language interface uniting instance-aware tokenization with shared target correspondence. An instance-supervised hierarchical partition encoder constructs boundary-sensitive superpoints, while a contextual scene encoder aggregates regional and neighborhood features. For object description, retained point-to-superpoint assignments map the target mask to a shared occupancy distribution, guiding both occupancy-weighted visual prompt aggregation and training-time attention alignment over scene tokens. This represents targets spanning multiple regions while retaining access to scene context. With approximately 206× voxel-to-token compression, SPT3D-LLM with Qwen3-8B achieves the highest scores among the compared methods across four 3D VQA and dense captioning benchmarks, reaching 94.14 CIDEr on ScanQA and 79.18 CIDEr@0.5 on ScanRefer.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap" id="method" aria-labelledby="method-title">
+      <div class="section-heading"><div><p class="eyebrow">METHOD</p><h2 id="method-title">From points to language.</h2></div><p>Hierarchical scene encoding and target prompting, connected through a shared spatial correspondence.</p></div>
+      <figure class="paper-visual architecture">
+        <a href="assets/method.png" target="_blank" rel="noopener"><img src="assets/method.png" width="2050" height="1055" loading="lazy" alt="SPT3D-LLM architecture: a partition encoder constructs superpoints, a scene encoder extracts their features, and separate projectors produce scene and target tokens for the LLM. A training-only branch aligns attention with target occupancy."></a>
+        <figcaption>The left branch constructs the language-model input. The right branch supplies attention supervision during dense-captioning training. <a href="assets/method.png" target="_blank" rel="noopener">View full-size diagram</a></figcaption>
+      </figure>
+      <div class="method-notes">
+        <article><p class="mini-label">SCENE REPRESENTATION</p><h3>Group, then contextualize.</h3><p>The partition encoder guides hierarchical superpoint construction. The scene encoder aggregates regional information and exchanges features with neighboring regions.</p></article>
+        <article><p class="mini-label orange">TARGET REPRESENTATION</p><h3>One object, multiple regions.</h3><p>A target mask is mapped to its occupancy across superpoints. Weighted pooling summarizes the target, while separate projectors map the target and scene features into the LLM embedding space.</p></article>
+        <article><p class="mini-label">LANGUAGE GENERATION</p><h3>Keep the scene in view.</h3><p>The LLM receives the target token, all scene tokens, and the instruction. The target token is omitted for question answering. Attention alignment is used only during training.</p></article>
+      </div>
+      <div class="sequence"><span class="sequence-label">LLM INPUT</span><p><span class="target-token">Z<sub>V</sub></span><span class="scene-token">Z<sub>SP</sub></span><span class="text-token">Z<sub>T</sub></span></p><span class="sequence-note">Target prompt · scene representation · instruction</span></div>
+      <div class="compression">
+        <div class="compression-heading"><h3>Compression across the hierarchy</h3><p>Mean counts reported in the paper. Token counts vary with the scene.</p></div>
+        <ol class="hierarchy"><li><span>L0 · occupied voxels</span><strong>102,644.12</strong></li><li><span>L1 · superpoints</span><strong>7,954.93</strong><small>12.9× reduction</small></li><li><span>L2 · superpoints</span><strong>1,391.66</strong><small>5.7× reduction</small></li><li><span>L3 · scene tokens</span><strong>497.33</strong><small>2.8× reduction</small></li></ol>
+        <p class="small">The approximately 206× compression is a representation-size ratio, not a measured runtime speedup. No final scene tokens are pruned.</p>
+      </div>
+    </section>
+
+    <section class="section soft-band" id="results" aria-labelledby="results-title">
+      <div class="wrap">
+        <div class="section-heading"><div><p class="eyebrow">EXPERIMENTS</p><h2 id="results-title">One representation.<br>Four benchmarks.</h2></div><p>The Qwen3-8B G→S model leads the methods compared in the paper across all reported metrics on these four benchmarks.</p></div>
+        <div class="benchmark-controls" role="group" aria-label="Choose a benchmark">
+          <button type="button" data-benchmark="scanqa" aria-pressed="true">ScanQA <span>Question answering</span></button>
+          <button type="button" data-benchmark="sqa3d" aria-pressed="false">SQA3D <span>Situated question answering</span></button>
+          <button type="button" data-benchmark="scanrefer" aria-pressed="false">ScanRefer <span>Dense captioning</span></button>
+          <button type="button" data-benchmark="nr3d" aria-pressed="false">Nr3D <span>Dense captioning</span></button>
+        </div>
+        <div class="results-panel">
+          <div class="results-topline"><h3 id="benchmark-name">ScanQA</h3><p id="benchmark-protocol">Validation split · Higher is better for all metrics</p></div>
+          <div class="table-scroll" tabindex="0" role="region" aria-label="Benchmark results table">
+            <table id="results-table"><caption id="results-caption">Question answering results reported in the paper.</caption><thead><tr><th scope="col">Method</th><th scope="col">Language model</th><th scope="col">BLEU-4</th><th scope="col">CIDEr</th><th scope="col">METEOR</th><th scope="col">ROUGE-L</th></tr></thead><tbody>
+              <tr><th scope="row">LL3DA</th><td>OPT-1.3B</td><td>13.53</td><td>76.79</td><td>15.88</td><td>37.31</td></tr>
+              <tr><th scope="row">PerLA</th><td>OPT-1.3B</td><td>14.49</td><td>78.13</td><td>17.44</td><td>39.60</td></tr>
+              <tr><th scope="row">3D-LLaVA</th><td>Vicuna-1.5-7B</td><td>17.10</td><td>92.60</td><td>18.40</td><td>43.10</td></tr>
+              <tr><th scope="row">Fase3D <small>G→S</small></th><td>Qwen2.5-3B</td><td>17.12</td><td>90.11</td><td>18.24</td><td>42.56</td></tr>
+              <tr><th scope="row">Fase3D <small>G→S</small></th><td>Vicuna-1.5-7B</td><td>16.87</td><td>91.74</td><td>18.61</td><td>43.37</td></tr>
+              <tr class="ours"><th scope="row">SPT3D-LLM <small>Generalist</small></th><td>Qwen2.5-3B</td><td>16.58</td><td>85.83</td><td>17.66</td><td>42.28</td></tr>
+              <tr class="ours"><th scope="row">SPT3D-LLM <small>G→S</small></th><td>Qwen2.5-3B</td><td>17.55</td><td>91.08</td><td>18.83</td><td>43.62</td></tr>
+              <tr class="ours"><th scope="row">SPT3D-LLM <small>Generalist</small></th><td>Qwen3-8B</td><td>16.86</td><td>88.78</td><td>17.92</td><td>43.20</td></tr>
+              <tr class="ours best"><th scope="row">SPT3D-LLM <small>G→S</small></th><td>Qwen3-8B</td><td><strong>18.11</strong></td><td><strong>94.14</strong></td><td><strong>19.05</strong></td><td><strong>44.07</strong></td></tr>
+            </tbody></table>
+          </div>
+          <p class="table-note"><strong>G→S:</strong> joint instruction tuning on four datasets, followed by dataset-specific fine-tuning. Baseline values are transcribed from the paper.</p>
+          <p class="metric-note" id="metric-note">BLEU-4, CIDEr, METEOR, and ROUGE-L evaluate the generated answers against reference answers.</p>
+          <p class="sr-only" id="results-status" role="status" aria-live="polite"></p>
+          <noscript><p>Enable JavaScript to view and switch between benchmark results.</p></noscript>
+        </div>
+        <div class="evaluation-notes"><div><h3>Question answering</h3><p>ScanQA and SQA3D use the scene representation and the question. No target visual prompt is supplied.</p></div><div><h3>Dense captioning</h3><p>Final evaluation on ScanRefer and Nr3D uses predicted Mask3D proposal masks with a 3D bounding-box IoU threshold of 0.5. Ground-truth masks are used for training and checkpoint-selection validation.</p></div></div>
+      </div>
+    </section>
+
+    <section class="section wrap" id="examples" aria-labelledby="examples-title">
+      <div class="section-heading"><div><p class="eyebrow">QUALITATIVE RESULTS</p><h2 id="examples-title">Objects in context.</h2></div><p>Selected examples from the paper show object recognition, attributes, and spatial relations. These are saved results, not live model predictions.</p></div>
+      <div class="example-controls" role="group" aria-label="Choose qualitative examples"><button type="button" data-example="qa" aria-pressed="true">Question answering</button><button type="button" data-example="caption" aria-pressed="false">Dense captioning</button></div>
+      <div class="example-panel" id="example-qa">
+        <figure class="paper-visual example-figure"><a href="assets/scanqa.png" target="_blank" rel="noopener"><img src="assets/scanqa.png" width="1492" height="1038" loading="lazy" alt="ScanQA examples comparing SPT3D-LLM and Fase3D in an office and a washroom. SPT3D-LLM identifies a computer tower, a white mini fridge, a soap dispenser, and a door."></a><figcaption>Colored boxes identify the objects discussed in the questions. Green checks and red crosses mark correct and incorrect answers. <a href="assets/scanqa.png" target="_blank" rel="noopener">Open full-size examples</a></figcaption></figure>
+        <aside class="example-reading"><span class="mini-label">SCANQA</span><h3>Recognize the object.<br>Understand its location.</h3><p>SPT3D-LLM identifies the computer tower beneath the desk and the soap dispenser between the sinks. It also recognizes the door opposite the trash can.</p><p>Fase3D predicts other object categories for these questions. Both models correctly answer the mini-fridge color question.</p><p class="small">These examples illustrate behavior on selected scenes. Benchmark results are reported above.</p></aside>
+      </div>
+      <div class="example-panel" id="example-caption" hidden>
+        <figure class="paper-visual example-figure"><a href="assets/scanrefer.png" target="_blank" rel="noopener"><img src="assets/scanrefer.png" width="1492" height="1192" loading="lazy" alt="ScanRefer examples: a rectangular wooden desk to the left of a chair, a black office chair beside a desk, a brown table in the middle of a room, and a black monitor to the left of a chair."></a><figcaption>Colored boxes mark target objects. Object category names in the displayed prompts are for illustration and are not provided to the models. <a href="assets/scanrefer.png" target="_blank" rel="noopener">Open full-size examples</a></figcaption></figure>
+        <aside class="example-reading"><span class="mini-label orange">SCANREFER</span><h3>Describe the target.<br>Retain its surroundings.</h3><p>SPT3D-LLM describes the wooden desk and black office chair through their attributes and relative positions, while Fase3D refers to a dresser for both targets.</p><p>In the second scene, it describes the monitor to the left of the chair and the brown table in the middle of the room.</p><p class="small">All examples are reproduced from the supplied manuscript.</p></aside>
+      </div>
+      <noscript><p>The dense-captioning examples can be <a href="assets/scanrefer.png">opened directly</a>.</p></noscript>
+    </section>
+
+    <section class="resources-band" id="resources" aria-labelledby="resources-title"><div class="wrap resources-layout"><div><p class="eyebrow">RESOURCES</p><h2 id="resources-title">Paper, code, and citation.</h2><p>Links to the paper and research code will be added here after public release.</p></div><div class="resource-actions"><button class="button unavailable" type="button" disabled>Paper <small>Coming soon</small></button><button class="button unavailable" type="button" disabled>Code <small>Coming soon</small></button><a class="button" href="#bibtex">BibTeX</a></div></div></section>
+    <section class="section wrap citation-section" id="bibtex" aria-labelledby="bibtex-title"><p class="eyebrow">CITE THIS WORK</p><h2 id="bibtex-title">BibTeX</h2><p>The citation will be available here after the arXiv preprint is released.</p></section>
+  </main>
+  <footer class="wrap footer"><a class="wordmark" href="#top"><img src="assets/mark.svg" alt="" width="25" height="29">SPT3D-LLM</a><p>Local project preview.<br>Public paper/code links and citation are pending.</p><a href="#top">Back to top</a></footer>
+</body>
+</html>
