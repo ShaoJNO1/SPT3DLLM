@@ -1,0 +1,58 @@
+WEBVTT
+
+00:00:00.350 --> 00:00:11.345
+SPT3D-LLM builds compact representations of three-dimensional scenes that retain object content and spatial context, enabling question answering and object description.
+
+00:00:12.350 --> 00:00:17.818
+Dense point clouds contain far more information than a language model can process directly.
+
+00:00:17.938 --> 00:00:26.054
+Yet compression must preserve what objects look like, how they relate to their surroundings, and which scene regions belong to a target.
+
+00:00:28.350 --> 00:00:34.689
+To address this, an instance-supervised partition encoder groups the input into three levels of superpoints.
+
+00:00:34.809 --> 00:00:43.412
+A contextual scene encoder then combines regional content with neighborhood information, and each final superpoint becomes a scene token.
+
+00:00:44.350 --> 00:00:49.029
+For object description, the target mask can intersect several superpoints.
+
+00:00:49.149 --> 00:00:55.349
+Here, the table spans fifty-three superpoints, and selecting just one would leave out part of the object.
+
+00:00:56.350 --> 00:01:02.840
+To represent the whole target, we count its voxels in each superpoint and normalize these counts.
+
+00:01:02.960 --> 00:01:07.674
+The resulting weights sum to one and form the target occupancy distribution.
+
+00:01:09.350 --> 00:01:12.566
+The same distribution serves two connected roles.
+
+00:01:12.686 --> 00:01:23.077
+It weights superpoint features to form a target visual prompt and supervises attention over scene tokens during training, while all scene tokens remain available to provide context.
+
+00:01:24.350 --> 00:01:29.006
+On ScanQA, the model answers different questions about the same scene.
+
+00:01:29.126 --> 00:01:33.479
+It identifies the computer tower beneath the desk and the color of the mini fridge.
+
+00:01:36.350 --> 00:01:46.079
+In this bathroom, the model uses nearby objects and their spatial relationships to identify a soap dispenser between the sinks and a door opposite the trash can.
+
+00:01:48.350 --> 00:01:52.785
+For dense captioning, a target prompt specifies which object to describe.
+
+00:01:52.905 --> 00:01:59.395
+In this room, the generated descriptions identify the wooden desk and black office chair, together with their surroundings.
+
+00:02:00.350 --> 00:02:07.479
+In another scene, the descriptions identify a black computer monitor relative to a chair and a brown table in the middle of the room.
+
+00:02:12.350 --> 00:02:16.773
+Quantitative results cover two question-answering and two dense-captioning benchmarks.
+
+00:02:16.893 --> 00:02:23.407
+The reported scores use Qwen three, eight billion parameters, with generalist training followed by task-specific fine-tuning.
